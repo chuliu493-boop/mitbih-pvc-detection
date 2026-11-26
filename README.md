@@ -12,10 +12,11 @@ python -m venv .venv
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m src.mitbih_pipeline --download
+python scripts/build_dashboard.py
 python scripts/build_reports.py --course "YOUR COURSE NAME" --name "YOUR NAME" --student-id "YOUR STUDENT ID" --repo-url "YOUR PUBLIC REPOSITORY URL"
 ```
 
-The first analysis run downloads the 44 selected records to `data/mitdb/` (about 82 MB). Later runs can omit `--download`. Downloaded recordings are excluded from Git; PhysioNet remains the authoritative source. The pipeline writes `output/results.json`, `output/confusion_matrix.png`, and `output/precision_recall.png`. The report builder writes two English PDFs under `output/pdf/`.
+The first analysis run downloads the 44 selected records to `data/mitdb/` (about 82 MB). Later runs can omit `--download`. Downloaded recordings are excluded from Git; PhysioNet remains the authoritative source. The pipeline writes `output/results.json`, `output/confusion_matrix.png`, and `output/precision_recall.png`. The dashboard builder writes a standalone, offline `output/dashboard.html`; open that file in a browser to inspect ECG waveforms, beat markers, and measured results. The report builder writes two English PDFs under `output/pdf/`.
 
 ## Methods
 
@@ -39,4 +40,4 @@ The test metrics are conditional on successfully detected, matched beats with co
 
 ## License
 
-Code in this repository is released under the MIT License. The MIT-BIH recordings are obtained directly from PhysioNet and are not redistributed here.
+Code in this repository is released under the MIT License. Full MIT-BIH recordings are obtained directly from PhysioNet and are not included here. The dashboard includes four short, filtered ECG excerpts derived from the [MIT-BIH Arrhythmia Database v1.0.0](https://physionet.org/content/mitdb/1.0.0/), made available under the [ODC Attribution License v1.0](https://physionet.org/content/mitdb/view-license/1.0.0/).

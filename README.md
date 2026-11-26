@@ -16,7 +16,7 @@ python scripts/build_dashboard.py
 python scripts/build_reports.py --course "YOUR COURSE NAME" --name "YOUR NAME" --student-id "YOUR STUDENT ID" --repo-url "YOUR PUBLIC REPOSITORY URL"
 ```
 
-The first analysis run downloads the 44 selected records to `data/mitdb/` (about 82 MB). Later runs can omit `--download`. Downloaded recordings are excluded from Git; PhysioNet remains the authoritative source. The pipeline writes `output/results.json`, `output/confusion_matrix.png`, and `output/precision_recall.png`. The dashboard builder writes a standalone, offline `output/dashboard.html`; open that file in a browser to inspect ECG waveforms, beat markers, and measured results. The report builder writes two English PDFs under `output/pdf/`.
+The first analysis run downloads the 44 selected records to `data/mitdb/` (about 82 MB). Later runs can omit `--download`. Downloaded recordings are excluded from Git; PhysioNet remains the authoritative source. The pipeline writes `output/results.json`, `output/confusion_matrix.png`, and `output/precision_recall.png`. The dashboard builder writes a standalone, offline `output/dashboard.html` and opens it in the default browser. Use `python scripts/build_dashboard.py --no-open` to generate it without opening a browser. The report builder writes two English PDFs under `output/pdf/`.
 
 ## Methods
 

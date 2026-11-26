@@ -194,7 +194,7 @@ def build_code_docs(course: str, name: str, student_id: str, repo_url: str, out:
         heading("3. Run the analysis", s),
         p("From the repository root, run the following commands in a terminal. On Windows, use .venv\\Scripts\\Activate.ps1; on macOS or Linux, use source .venv/bin/activate.", s["BodyCustom"]),
         p("<font name='Courier'>python -m venv .venv<br/>python -m pip install -r requirements.txt<br/>python -m src.mitbih_pipeline --download<br/>python scripts/build_dashboard.py<br/>python -m pytest -q</font>", s["BodyCustom"]),
-        p("Later analysis runs may omit --download. The pipeline uses seed 42 and writes output/results.json and two PNG figures. The dashboard command generates output/dashboard.html, which opens directly in a modern browser without a server. Any error about missing recordings indicates that the download did not complete.", s["BodyCustom"]),
+        p("Later analysis runs may omit --download. The pipeline uses seed 42 and writes output/results.json and two PNG figures. The dashboard command generates output/dashboard.html and opens it in the default browser without a server; use --no-open to skip browser launch. Any error about missing recordings indicates that the download did not complete.", s["BodyCustom"]),
         PageBreak(),
         heading("4. Rebuild the PDFs", s),
         p("Use the command below, replacing the four quoted values with the actual course, student details, and public repository URL. The generated PDFs are output/pdf/course_design_report.pdf and output/pdf/code_documentation.pdf.", s["BodyCustom"]),

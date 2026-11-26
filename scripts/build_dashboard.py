@@ -6,6 +6,7 @@ import argparse
 import base64
 import json
 import sys
+import webbrowser
 from html import escape
 from pathlib import Path
 
@@ -395,6 +396,7 @@ def main() -> None:
     parser.add_argument("--results", type=Path, default=ROOT / "output" / "results.json")
     parser.add_argument("--out", type=Path, default=ROOT / "output" / "dashboard.html")
     parser.add_argument("--records", nargs="+", default=list(DEFAULT_RECORDS))
+    parser.add_argument("--no-open", action="store_true", help="Do not open the generated dashboard in a browser")
     args = parser.parse_args()
 
     results = json.loads(args.results.read_text(encoding="utf-8"))
@@ -410,6 +412,13 @@ def main() -> None:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html, encoding="utf-8")
     print(f"Wrote {args.out} ({args.out.stat().st_size / 1024 / 1024:.1f} MiB)")
+    if not args.no_open:
+        url = args.out.resolve().as_uri()
+        try:
+            if not webbrowser.open(url):
+                print(f"Could not open the browser automatically. Open {args.out.resolve()} manually.", file=sys.stderr)
+        except (OSError, webbrowser.Error) as error:
+            print(f"Could not open the browser automatically: {error}. Open {args.out.resolve()} manually.", file=sys.stderr)
 
 
 if __name__ == "__main__":

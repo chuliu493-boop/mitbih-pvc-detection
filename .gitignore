@@ -1,0 +1,8 @@
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+output/cache/
+output/pdf/
+tmp/
